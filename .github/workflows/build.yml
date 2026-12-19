@@ -17,7 +17,15 @@ jobs:
       - run: npm ci
       - name: Build (Mac)
         if: runner.os == 'macOS'
-        run: npx electron-builder --mac --publish never -c.mac.identity=-
+        run: |
+          npx electron-builder --mac dir --arm64 --x64 --publish never
+          for d in mac-arm64 mac; do
+            codesign --force --deep --sign - "dist/$d/Jarvis.app"
+            codesign --verify --deep --strict "dist/$d/Jarvis.app"
+          done
+          cp README-FIRST.txt dist/
+          (cd dist/mac-arm64 && ditto -c -k --keepParent Jarvis.app ../Jarvis-mac-AppleSilicon.zip)
+          (cd dist/mac && ditto -c -k --keepParent Jarvis.app ../Jarvis-mac-Intel.zip)
       - name: Build (Windows)
         if: runner.os == 'Windows'
         run: npx electron-builder --win --publish never
@@ -27,3 +35,4 @@ jobs:
           path: |
             dist/*.zip
             dist/*.exe
+            dist/README-FIRST.txt
