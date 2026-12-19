@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob: mediastream:; img-src 'self' data: blob:">
+<link rel="stylesheet" href="bar.css">
+</head>
+<body>
+  <div id="wrap">
+    <div id="steps" class="panel hit hidden"></div>
+    <div id="confirm" class="panel hit hidden">
+      <div id="confirm-text"></div>
+      <div class="row">
+        <button id="allow" class="allow">Allow <kbd id="allow-key"></kbd></button>
+        <button id="deny" class="deny">Decline <kbd id="deny-key"></kbd></button>
+      </div>
+    </div>
+    <div id="question" class="panel hit hidden"></div>
+    <div id="bar" class="hit">
+      <button id="orb" title="Wake / sleep"><span></span></button>
+      <div id="middle">
+        <div id="caption">Starting…</div>
+        <input id="input" placeholder="Type to Jarvis…" autocomplete="off">
+      </div>
+      <button id="ctl" class="chip" title="Mouse and keyboard control">Control</button>
+      <button id="stop" class="stop" title="Stop everything">Stop</button>
+    </div>
+  </div>
+  <video id="screen" muted playsinline></video>
+  <script src="bar.js"></script>
+</body>
+</html>
