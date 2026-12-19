@@ -17,7 +17,7 @@ jobs:
       - run: npm ci
       - name: Build (Mac)
         if: runner.os == 'macOS'
-        run: npx electron-builder --mac --publish never
+        run: npx electron-builder --mac --publish never -c.mac.identity=-
       - name: Build (Windows)
         if: runner.os == 'Windows'
         run: npx electron-builder --win --publish never
